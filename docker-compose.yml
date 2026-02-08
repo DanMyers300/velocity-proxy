@@ -8,8 +8,8 @@ services:
       TYPE: VELOCITY
       MEMORY: 512M
     volumes:
-      - ./velocity.toml:/server/velocity.toml:ro
-      - ./forwarding.secret:/server/forwarding.secret:ro
+      - ./velocity.toml:/server/velocity.toml
+      - ./forwarding.secret:/server/forwarding.secret
       - ./plugins:/server/plugins
     ports:
       - "25565:25565"
