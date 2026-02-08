@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  velocity:
+    image: itzg/bungeecord:latest
+    container_name: velocity
+    environment:
+      TYPE: VELOCITY
+      MEMORY: 512M
+    volumes:
+      - ./velocity.toml:/server/velocity.toml:ro
+      - ./forwarding.secret:/server/forwarding.secret:ro
+      - ./plugins:/server/plugins
+    ports:
+      - "25565:25565"
+    restart: unless-stopped

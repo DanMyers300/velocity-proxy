@@ -1,0 +1,56 @@
+# Velocity proxy configuration
+
+# The address to bind to
+bind = "0.0.0.0:25565"
+
+# The MOTD shown in the server list
+motd = "Aves + Dan Forever <3"
+
+# Max players shown in server list
+show-max-players = 20
+
+# Authenticate players with Mojang
+online-mode = true
+
+# Should Velocity pass through server list ping requests to backend servers?
+force-key-authentication = true
+
+# Player info forwarding mode
+# "modern" is recommended for Paper/Purpur servers
+player-info-forwarding-mode = "modern"
+
+# Timeout for connections
+connection-timeout = 5000
+read-timeout = 30000
+
+# Should Velocity log player connections?
+show-ping-requests = false
+
+# Enable compatibility with HAProxy's PROXY protocol
+haproxy-protocol = false
+
+[servers]
+# Define your backend servers here
+survival = "nixtop:25565"
+
+# The order servers are tried when a player connects
+try = ["survival"]
+
+[forced-hosts]
+# Force players connecting via certain hostnames to specific servers
+
+[advanced]
+# Compression threshold (-1 to disable)
+compression-threshold = 256
+compression-level = -1
+login-ratelimit = 3000
+packet-decode-timeout = 2000
+announce-proxy-commands = true
+log-command-executions = false
+log-player-connections = true
+
+[query]
+enabled = false
+port = 25565
+map = "world"
+show-plugins = false
